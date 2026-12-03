@@ -1,0 +1,22 @@
+# Containerfile for the railway_routeSummary service.
+# The other services use the same setup, with different EXPOSE
+# ports and CMD filenames.
+
+FROM node:22-bookworm-slim
+
+WORKDIR /usr/src/app
+
+# Copy package files and install production dependencies.
+COPY package*.json ./
+RUN npm install --omit=dev
+
+# Copy the compiled JavaScript files and network data.
+COPY dist/ ./dist/
+COPY *.json ./
+
+# Do not run as root inside the container.
+USER node
+
+EXPOSE 3001
+
+CMD ["node", "dist/railway_routeSummary.js"]

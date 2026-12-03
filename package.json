@@ -1,0 +1,25 @@
+{
+  "name": "repos",
+  "version": "1.0.0",
+  "description": "Honors project converting railway network APIs from JavaScript to TypeScript.",
+  "main": "dist/railway_network.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/railway_network.js",
+    "clean": "node -e \"require('fs').rmSync('dist', {recursive:true, force:true})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.21.0",
+    "express": "^5.3.0"
+  }
+}
